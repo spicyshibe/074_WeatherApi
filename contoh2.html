@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- jQuery Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <h1>WEB SERVICE</h1>
+    <h2>Rafie Rasydan Wahyudi</h2>
+    <h2>NIM : 20240140074</h2>
+    <hr>
+
+    <form id="weather-form">
+        Masukkan Nama Kota:
+        <input type="text" id="input-kota" placeholder="Contoh: Yogyakarta" required>
+        <button type="submit">Cari</button>
+    </form>
+
+    <hr>
+
+    <!-- Tampilan Informasi Lokasi -->
+    <h3>Informasi Lokasi</h3>
+    <p>Kota: <span id="nama-kota">-</span></p>
+    <p>Region: <span id="region">-</span></p>
+    <p>Country: <span id="country">-</span></p>
+    <p>Longitude: <span id="longitude">-</span></p>
+    <p>latitude: <span id="latitude">-</span></p>
+    <hr>
+
+    <!-- Tampilan Kondisi Cuaca -->
+    <h3>Kondisi Cuaca</h3>
+    <p>Humidity: <span id="humidity">-</span></p>
+    <p>Temp Cel: <span id="temp-c">-</span></p>
+    <p>Temp F: <span id="temp-f">-</span></p>
+
+
+
+    <script>
+        $(document).ready(function () {
+            $("#weather-form").on("submit", function (e) {
+
+                const kota = $("#input-kota").val().trim();
+                if (kota === "") return;
+
+                const apiKey = "1c7ecec0c7fe495fa4924840260807";
+                const urlapi = "http://api.weatherapi.com/v1/current.json?key=" + apiKey + "&q=" + kota + "&aqi=no";
+
+                $.ajax({
+                    url: urlapi,
+                    method: "GET",
+                    success: function (data) {
+                        console.log(data);
+
+                        $("#nama-kota").text(data.location.name);
+                        $("#region").text(data.location.region);
+                        $("#country").text(data.location.country);
+                        $("#longitude").text(data.location.lon);
+                        $("#latitude").text(data.location.lat);
+
+                        $("#humidity").text(data.current.humidity);
+                        $("#temp-c").text(data.current.temp_c);
+                        $("#temp-f").text(data.current.temp_f);
+                    },
+                    error: function (error) {
+                        console.log(error);
+                        alert("Kota tidak ditemukan atau terjadi kesalahan!");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

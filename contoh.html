@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>WEB SERVICE</h1>
+    <h2>Rafie Rasydan Wahyudi</h2>
+    <h2>NIM : 20240140074</h2>
+    <hr>
+
+    <form id="weather-form">
+        Masukkan Nama Kota:
+        <input type="text" id="input-kota" placeholder="Contoh: Yogyakarta" required>
+        <button type="submit">Cari</button>
+    </form>
+    <hr>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    lokasi cuaca :
+    <p>Lokasi: <span id="lokasi"></span></p>
+    <p>Region: <span id="region"></span></p>
+    <p>Country: <span id="country"></span></p>
+    <p>Longitude: <span id="longitude"></span></p>
+    <p>Latitude: <span id="latitude"></span></p>
+    <hr>
+    <p>Suhu Celsius: <span id="tampilan"></span></p>
+    <p>Suhu Fahrenheit: <span id="tampilan_fahrenheit"></span></p>
+    <p>Humidity: <span id="humidity"></span></p>
+
+    <script>
+        $(document).ready(function () {
+            $("#weather-form").on("submit", function (e) {
+                e.preventDefault();
+
+                const kota = $("#input-kota").val().trim();
+                if (kota === "") return;
+
+                const urlapi = "http://api.weatherapi.com/v1/current.json?key=1c7ecec0c7fe495fa4924840260807&q=" + kota + "&aqi=no";
+
+                $.ajax({
+                    url: urlapi,
+                    method: "GET",
+                    success: function (data) {
+                        console.log(data);
+                        let suhu = data.current.temp_c;
+                        let suhu_f = data.current.temp_f;
+                        let humidity = data.current.humidity;
+                        let lokasi = data.location.name;
+                        let region = data.location.region;
+                        let country = data.location.country;
+                        let longitude = data.location.lon;
+                        let latitude = data.location.lat;
+
+                        const l = document.getElementById("lokasi");
+                        const r = document.getElementById("region");
+                        const c = document.getElementById("country");
+                        const lo = document.getElementById("longitude");
+                        const la = document.getElementById("latitude");
+
+                        const v = document.getElementById("tampilan");
+                        const vf = document.getElementById("tampilan_fahrenheit");
+                        const hum = document.getElementById("humidity");
+
+                        l.innerHTML = lokasi;
+                        r.innerHTML = region;
+                        c.innerHTML = country;
+                        lo.innerHTML = longitude;
+                        la.innerHTML = latitude;
+
+                        v.innerHTML = suhu;
+                        vf.innerHTML = suhu_f;
+                        hum.innerHTML = humidity;
+                    },
+                    error: function (error) {
+                        console.log(error);
+                        alert("Kota tidak ditemukan atau terjadi kesalahan!");
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
